@@ -91,12 +91,13 @@
     }`
 
 第八: 需要在中间布局元素之上加一层展示无数据，网络错误等信息的层级
-`@Override`
-    `public CenterMaskLayoutManager addCenterMaskView(IContainerManager container) {`
-        `CenterMaskLayoutManager clt = CenterMaskLayoutManager.buildLayout(container,R.layout.layout_center_mask);`
-        `clt.getContentView().setVisibility(View.GONE);`
-        `return clt;`
-    `}`
+`    @Override
+    public CenterMaskLayoutManager addCenterMaskView(IContainerManager container) {
+        CenterMaskLayoutManager clt = CenterMaskLayoutManager.buildLayout(container,R.layout.layout_center_mask);
+        clt.getContentView().setVisibility(View.GONE);
+        return clt;
+    }
 
-                `setElementViewVisible(ElementView.CenterMaskView,true);`
-                `animateY(ElementView.CenterMaskView, Easing.EasingAnimation.EaseOutBounce, 1000);`
+    setElementViewVisible(ElementView.CenterMaskView,true);
+    animateY(ElementView.CenterMaskView, Easing.EasingAnimation.EaseOutBounce, 1000);
+`
