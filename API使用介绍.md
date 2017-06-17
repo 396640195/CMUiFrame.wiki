@@ -1,7 +1,7 @@
-第一步: 继承框架类 UIFrameBasicActivity
+第一: 继承框架类 UIFrameBasicActivity
 `public class BasicSimpleActivity extends UIFrameBasicActivity`
 
-第二步: 添添界面元素的布局文件
+第二: 添添界面元素的布局文件
 
 `@Override
     public HeaderLayoutManager addHeaderView(IContainerManager container) {
@@ -53,3 +53,11 @@
         view.setVisibility(View.GONE);
         return fullScreenLayoutManager;
     }`
+
+第三: 对指定元素显示控制
+
+` setElementViewVisible(ElementView.DialogView, isElementViewVisible(ElementView.DialogView) ? false : true);`
+
+第四: 对指定布局元素动画
+` animateX(ElementView.CenterView, Easing.EasingAnimation.EaseOutBounce, 1500);
+ animateY(ElementView.CenterView, 1500);`
