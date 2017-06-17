@@ -57,7 +57,9 @@
 
 第三: 对指定元素显示控制
 
-` setElementViewVisible(ElementView.DialogView, isElementViewVisible(ElementView.DialogView) ? false : true);`
+` 
+setElementViewVisible(ElementView.DialogView, isElementViewVisible(ElementView.DialogView) ? false : true);
+`
 
 第四: 对指定布局元素动画
 ` animateX(ElementView.CenterView, Easing.EasingAnimation.EaseOutBounce, 1500);
@@ -88,7 +90,8 @@
             list.add("测试的" + i);
         }
         listview.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, list));
-    }`
+    }
+`
 
 第八: 需要在中间布局元素之上加一层展示无数据，网络错误等信息的层级
 `    @Override
