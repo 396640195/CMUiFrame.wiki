@@ -1,4 +1,4 @@
-第一: 继承框架类 UIFrameBasicActivity
+第一: 继承框架类 UIFrameBasicActivity,UIFrameBasicFragment
 `public class BasicSimpleActivity extends UIFrameBasicActivity`
 
 第二: 添添界面元素的布局文件
