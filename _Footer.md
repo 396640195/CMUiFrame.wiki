@@ -78,15 +78,15 @@ public interface IViewCommonBehavior extends
   ```
 根据接口的定义,我们可以看得出基类具有的功能. 它可以控制界面元素的显隐,可以设置背景颜色,同时继承了动画接口,下拉刷新接口,头部元素功能接口, 那它肯定具有动画功能,下拉刷新的功能还可以对头部元素作具体的控制了.  这些接口的具体定义请查看源码了, 下面介绍一下如何快搭建你的界面.
 
-###三.快速搭建一个界面
+### 三.快速搭建一个界面
 
-###3.1 继承UI基类
+### 3.1 继承UI基类
 ```java
 public class BasicSimpleActivity extends UIFrameBasicActivity {
 
 }
 ```
-###3.2 设置界面的统一背景
+### 3.2 设置界面的统一背景
 ```java
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -97,7 +97,7 @@ public class BasicSimpleActivity extends UIFrameBasicActivity {
 ```
 **也可以调用这个接口**
 > this.setContainerBackgroundResource(R.drawable.icon_background);
-###3.3 添加一个头部元素
+### 3.3 添加一个头部元素
 ```java
     @Override
     public HeaderLayoutManager addHeaderView(IContainerManager container) {
@@ -241,7 +241,7 @@ public interface IHeaderViewBehavior {
  View view = hlm.getContentView();
 ```
 
-###3.4 添加一个顶部视图
+### 3.4 添加一个顶部视图
 ```java
     @Override
     public TopLayoutManager addTopView(IContainerManager container) {
@@ -264,7 +264,7 @@ public interface IHeaderViewBehavior {
 效果图如下
 ![Alt text](./1497852014446.png)
 
-###  3.5添加一个底部视图
+### 3.5添加一个底部视图
 ```java
     @Override
     public BottomLayoutManager addBottomView(IContainerManager container) {
@@ -355,7 +355,7 @@ animateY(ElementView.CenterMaskView,Easing.EasingAnimation.EaseInOutQuart,1000);
 ```
 ![Alt text](1497864240165.png)
 
-###3.7 添加一个全屏对话框
+### 3.7 添加一个全屏对话框
 
 ```java
     @Override
