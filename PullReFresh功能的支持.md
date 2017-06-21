@@ -2,8 +2,9 @@
 ```java
    @Override
     public CenterLayoutManager addCenterView(IContainerManager container) {
+        //CenterLayoutManager.buildGeneralLayout(container,layoutID);//不带ListView
         //如果需要pullrefresh功能, 这里调用的构造方法不一样而已;
-        return CenterLayoutManager.buildPullRefreshLayout(container);
+        return CenterLayoutManager.buildPullRefreshLayoutWithListView(container);
     }
 ```
 #### 添加伴随视图
