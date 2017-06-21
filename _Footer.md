@@ -1,4 +1,4 @@
-[TOC]
+
 ### 一.CMXnUIFrame介绍
   **CMXnUIFrame** 为Common  XiaoNiu UI Frame 的简称(**下文简称为UIFrame**),  针对安卓应用UI开发的共性进行了封装, 界面的主要组成部分有:Header,Top,Center,Bottom,Dialog,ErrorShow, 一个完整的移动端app的界面基本全都是由这些部分组成,  所有元素当然是可选. 那么CMXnUiFrame针对这些界面元素进行了抽象封装,主要有这么一些层级管理器:
   - **头部布局管理** HeaderLayoutManager
@@ -80,13 +80,13 @@ public interface IViewCommonBehavior extends
 
 ###三.快速搭建一个界面
 
-####3.1 继承UI基类
+###3.1 继承UI基类
 ```java
 public class BasicSimpleActivity extends UIFrameBasicActivity {
 
 }
 ```
-####3.2 设置界面的统一背景
+###3.2 设置界面的统一背景
 ```java
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -97,7 +97,7 @@ public class BasicSimpleActivity extends UIFrameBasicActivity {
 ```
 **也可以调用这个接口**
 > this.setContainerBackgroundResource(R.drawable.icon_background);
-####3.3 添加一个头部元素
+###3.3 添加一个头部元素
 ```java
     @Override
     public HeaderLayoutManager addHeaderView(IContainerManager container) {
@@ -241,7 +241,7 @@ public interface IHeaderViewBehavior {
  View view = hlm.getContentView();
 ```
 
-####3.4 添加一个顶部视图
+###3.4 添加一个顶部视图
 ```java
     @Override
     public TopLayoutManager addTopView(IContainerManager container) {
@@ -264,7 +264,7 @@ public interface IHeaderViewBehavior {
 效果图如下
 ![Alt text](./1497852014446.png)
 
-####  3.5添加一个底部视图
+###  3.5添加一个底部视图
 ```java
     @Override
     public BottomLayoutManager addBottomView(IContainerManager container) {
@@ -325,7 +325,7 @@ public interface IHeaderViewBehavior {
 
 ![Alt text](./1497860421888.png)
 
-#### 3.6 添加一个中间视图
+### 3.6 添加一个中间视图
 ```java
 
     @Override
@@ -355,7 +355,7 @@ animateY(ElementView.CenterMaskView,Easing.EasingAnimation.EaseInOutQuart,1000);
 ```
 ![Alt text](1497864240165.png)
 
-####3.7 添加一个全屏对话框
+###3.7 添加一个全屏对话框
 
 ```java
     @Override
@@ -368,7 +368,7 @@ animateY(ElementView.CenterMaskView,Easing.EasingAnimation.EaseInOutQuart,1000);
     }
 ```
 
-#### 3.8 PullReFresh功能的支持
+### 3.8 PullReFresh功能的支持
 ```java
    @Override
     public CenterLayoutManager addCenterView(IContainerManager container) {
@@ -376,7 +376,7 @@ animateY(ElementView.CenterMaskView,Easing.EasingAnimation.EaseInOutQuart,1000);
         return CenterLayoutManager.buildPullRefreshLayout(container);
     }
 ```
-#### 3.9 添加伴随视图
+### 3.9 添加伴随视图
 伴随视图可以和PullRefresh一起滚动,用来实现ListView和其它视图可以一起滚动的需求;
 PullReresh和伴随视图一定是配对使用才有效;
 ```java
