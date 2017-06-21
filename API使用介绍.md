@@ -1,106 +1,60 @@
-第一: 继承框架类 UIFrameBasicActivity,UIFrameBasicFragment
-`public class BasicSimpleActivity extends UIFrameBasicActivity`
+### 二.UI开发之基类
+  UIFrame提供了两个基类,你可根据实际需求继承基中一个即可. 
+  - **1. UIFrameBasicActivity**
+  - **2. UIFrameBasicFragment**
+```java
+public abstract class UIFrameBasicActivity extends FragmentActivity implements
+        IBasicViewAdapter,
+        IViewCommonBehavior,
+        OnRefreshListener 
+{
 
-第二: 添添界面元素的布局文件
+}
+```
+  这两个基类都实现了如下几个接口:
+  - **1.IBasicViewAdapter**  提供界面的基本元素, 按需实现这个适配器的接口,就可生成你想要的界面;
+  - **2.IViewCommonBehavior** 该接口定义了界面具有哪些行为能力,我们可以具体看一下这个接口定义:
+  ```java
+public interface IViewCommonBehavior extends 
+	  IHeaderViewBehavior,
+	  IAnimateBehavior,
+	  IPullRefreshBehavior
+	  {
+	                /**
+     * 设置界面视图元素是否可见
+     *
+     * @param elementCategory 界面视图类型
+     * @param visible         true:可见  false:不可见
+     */
+    void setElementViewVisible(ElementView elementCategory, boolean visible);
 
-   按需覆盖基类中的如下方法，添加你需要的界面元素;
-`@Override
-    public HeaderLayoutManager addHeaderView(IContainerManager container) {
-        return HeaderLayoutManager.buildLayout(container, R.layout.layout_header);
-    }
+    /**
+     * 返回该元素的可见状态
+     *
+     * @param elementCategory 界面视图类型
+     * @return true:可见  false:不可见
+     */
+    boolean isElementViewVisible(ElementView elementCategory);
 
-    @Override
-    public TopLayoutManager addTopView(IContainerManager container) {
-        return TopLayoutManager.buildLayout(container, R.layout.layout_top);
-    }
+    /**
+     * 设置容器颜色
+     *
+     * @param res 颜色资源ID
+     **/
+    void setContainerBackgroundColor(@ColorInt int res);
 
-    @Override
-    public BottomLayoutManager addBottomView(IContainerManager container) {
+    /**
+     * 设置容器背景图片
+     *
+     * @param res 图片资源ID
+     */
+    void setContainerBackgroundResource(@DrawableRes int res);
 
-        BottomLayoutManager blm = BottomLayoutManager.buildLayout(container, R.layout.layout_bottom);
-        View v = blm.getContentView();
-
-        v.findViewById(R.id.button_of_header_control).setOnClickListener(this);
-        return blm;
-    }
-
-    @Override
-    public CenterLayoutManager addCenterView(IContainerManager container) {
-        CenterLayoutManager clt = CenterLayoutManager.buildGeneralLayout(container,R.layout.layout_center);
-        return clt;
-    }
-
-    @Override
-    public CenterMaskLayoutManager addCenterMaskView(IContainerManager container) {
-        CenterMaskLayoutManager clt = CenterMaskLayoutManager.buildLayout(container,R.layout.layout_center_mask);
-        clt.getContentView().setVisibility(View.GONE);
-        return clt;
-    }
-
-    @Override
-    public FullScreenLayoutManager addDialogView(IContainerManager container) {
-        FullScreenLayoutManager fsm = FullScreenLayoutManager.buildLayout(container, R.layout.layout_dialog,      AbstractLayoutManager.Layer.LAYER_DIALOG_SCREEN);
-        View view = fsm.getContentView();
-        view.findViewById(R.id.ok_button_of_dialog).setOnClickListener(this);
-        view.setVisibility(View.GONE);
-        return fsm;
-    }
-
-    @Override
-    public FullScreenLayoutManager addLoadingView(IContainerManager container) {
-        FullScreenLayoutManager fullScreenLayoutManager = FullScreenLayoutManager.buildLayout(container,  R.layout.layout_loading_view, AbstractLayoutManager.Layer.LAYER_LOAD_SCREEN);
-        View view = fullScreenLayoutManager.getContentView();
-        view.findViewById(R.id.ok_button_of_load_view).setOnClickListener(this);
-        view.setVisibility(View.GONE);
-        return fullScreenLayoutManager;
-    }`
-
-第三: 对指定元素显示控制
-
-` 
-setElementViewVisible(ElementView.DialogView, isElementViewVisible(ElementView.DialogView) ? false : true);
-`
-
-第四: 对指定布局元素动画
-` animateX(ElementView.CenterView, Easing.EasingAnimation.EaseOutBounce, 1500);
- animateY(ElementView.CenterView, 1500);`
-
-第五:需要PullRefresh功能;
-` @Override
-    public CenterLayoutManager addCenterView(IContainerManager container) {
-        return CenterLayoutManager.buildPullRefreshLayout(container);
-    }`
-第六:　需要头部和底部跟随PullRefresh一起滚动的元素
-`@Override
-    public void addCompanionScrollableHeader(CenterLayoutManager container) {
-        container.addCompanionScrollableHeader(R.layout.layout_companion_header);
-    }
-
-    @Override
-    public void addCompanionScrollableFooter(CenterLayoutManager container) {
-        container.addCompanionScrollableFooter(R.layout.layout_companion_footer);
-    }`
-
-第七: 获得PullRefresh布局中的ListView
-`    @Override
-    public void onCompanionViewAddFinished(CenterLayoutManager container) {
-        ListView listview = container.getListView();
-        List<String> list = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            list.add("测试的" + i);
-        }
-        listview.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, list));
-    }
-`
-
-第八: 需要在中间布局元素之上加一层展示无数据，网络错误等信息的层级
-`    @Override
-    public CenterMaskLayoutManager addCenterMaskView(IContainerManager container) {
-        CenterMaskLayoutManager clt = CenterMaskLayoutManager.buildLayout(container,R.layout.layout_center_mask);
-        clt.getContentView().setVisibility(View.GONE);
-        return clt;
-    }
-
-    setElementViewVisible(ElementView.CenterMaskView,true);
-    animateY(ElementView.CenterMaskView, Easing.EasingAnimation.EaseOutBounce, 1000);
-`
+    /**
+     * 设置下拉刷新回调接口
+     * @param listener
+     */
+    void setOnRefreshListener(OnRefreshListener listener);
+	  }
+  ```
+根据接口的定义,我们可以看得出基类具有的功能. 它可以控制界面元素的显隐,可以设置背景颜色,同时继承了动画接口,下拉刷新接口,头部元素功能接口, 那它肯定具有动画功能,下拉刷新的功能还可以对头部元素作具体的控制了.  这些接口的具体定义请查看源码了, 下面介绍一下如何快搭建你的界面.
