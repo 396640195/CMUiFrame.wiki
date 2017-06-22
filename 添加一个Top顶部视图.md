@@ -1,7 +1,9 @@
 ```java
     @Override
     public TopLayoutManager addTopView(IContainerManager container) {
-        return TopLayoutManager.buildLayout(container, R.layout.layout_top);
+        TopLayoutManager tlm = TopLayoutManager.buildLayoutManager(container, R.layout.layout_top);
+        tlm.setVisibility(View.GONE);
+        return tlm;
     }
 ```
 ```xml
