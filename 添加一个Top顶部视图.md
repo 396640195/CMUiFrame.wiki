@@ -3,6 +3,8 @@
     public TopLayoutManager addTopView(IContainerManager container) {
         TopLayoutManager tlm = TopLayoutManager.buildLayoutManager(container, R.layout.layout_top);
         tlm.setVisibility(View.GONE);
+        //也可以持有View视图自已操控显隐
+        //Viwe view = tml.getContentView();
         return tlm;
     }
 ```
