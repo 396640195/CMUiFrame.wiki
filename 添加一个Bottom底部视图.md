@@ -1,9 +1,9 @@
 ```java
-    @Override
+        @Override
     public BottomLayoutManager addBottomView(IContainerManager container) {
         BottomLayoutManager blm = BottomLayoutManager.buildLayout(container, R.layout.layout_simple_bottom);
-        View v = blm.getContentView();
-        new TabViewHolder((LinearLayout) v,this);
+        View view = blm.getContentView();
+        mTabViewHolder = new TabViewHolder((LinearLayout) view, this, this);
         return blm;
     }
 ```
